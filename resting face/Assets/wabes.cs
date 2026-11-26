@@ -19,6 +19,7 @@ public class wabes : MonoBehaviour
 
     [Header("Osc 2")]
     public float amplitudeTwo = 0;
+    public float secondOscShift = 0.5f;
     public WaveType waveTwo = WaveType.sine;
 
     void Start()
@@ -39,10 +40,10 @@ public class wabes : MonoBehaviour
         {
             float progress = (float) currentPoint/(points - 1);
             float x = Mathf.Lerp(0, lineLength, progress);
-            float y = amplitudeOne * WaveValue(waveOne, x) + amplitudeTwo * WaveValue(waveTwo, x);
+            float y = ( amplitudeOne * WaveValue(waveOne, x) + amplitudeTwo * WaveValue(waveTwo, x + secondOscShift) ) / (amplitudeOne + amplitudeTwo);
             
             Mathf.Sin(x + Time.timeSinceLevelLoad);
-            liner.SetPosition(currentPoint, new Vector3(x, y, 0));
+            liner.SetPosition(currentPoint, new Vector3(x + transform.position.x, y + transform.position.y, transform.position.z));
         }
     }
 
@@ -61,9 +62,10 @@ public class wabes : MonoBehaviour
         }
         else if(typo == WaveType.tri)
         {
-            y = 4 * Mathf.Abs(((shiftX - (1/4)) % 1) - 0.5f) - 1;
+            y = 4 * Mathf.Abs(((shiftX - (1/4)) % 1) - 0.5f) / 2f;
         }
 
         return y;
     }
 }
+
