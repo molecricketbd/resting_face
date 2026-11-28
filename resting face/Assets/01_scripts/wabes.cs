@@ -1,4 +1,6 @@
 using UnityEngine;
+using UnityEngine.UI;
+using UnityEngine.UI.Extensions;
 
 //period support
 //starting pos support
@@ -12,6 +14,13 @@ public class wabes : MonoBehaviour
     public int points;
     public float lineLength = 1f;
     public float period = 1f;
+
+    [Header("Controllers")]
+    public bool controllers = false;
+    public UI_Knob2 oscOneKnob;
+    public UI_Knob2 oscTwoKnob;
+    public Slider oscOneSlider;
+    public Slider oscTwoSlider;
     
     [Header("Osc 1")]
     public float amplitudeOne = 1;
@@ -30,6 +39,14 @@ public class wabes : MonoBehaviour
     void Update()
     {
         Draw();
+
+        if(controllers && oscOneKnob.isActiveAndEnabled && oscTwoKnob.isActiveAndEnabled && oscOneSlider.isActiveAndEnabled && oscTwoSlider.isActiveAndEnabled)
+        {
+            amplitudeOne = oscOneKnob.CurrentValue;
+            amplitudeTwo = oscTwoKnob.CurrentValue;
+            waveOne = (WaveType) oscOneSlider.value;
+            waveTwo = (WaveType) oscTwoSlider.value;
+        }
     } 
 
     void Draw()
@@ -40,7 +57,7 @@ public class wabes : MonoBehaviour
         {
             float progress = (float) currentPoint/(points - 1);
             float x = Mathf.Lerp(0, lineLength, progress);
-            float y = ( amplitudeOne * WaveValue(waveOne, x) + amplitudeTwo * WaveValue(waveTwo, x + secondOscShift) ) / (amplitudeOne + amplitudeTwo);
+            float y = ((amplitudeOne + amplitudeTwo) > 1) ? ( amplitudeOne * WaveValue(waveOne, x) + amplitudeTwo * WaveValue(waveTwo, x + secondOscShift) ) / (amplitudeOne + amplitudeTwo) : ( amplitudeOne * WaveValue(waveOne, x) + amplitudeTwo * WaveValue(waveTwo, x + secondOscShift) );
             
             Mathf.Sin(x + Time.timeSinceLevelLoad);
             liner.SetPosition(currentPoint, new Vector3(x + transform.position.x, y + transform.position.y, transform.position.z));
@@ -69,3 +86,4 @@ public class wabes : MonoBehaviour
     }
 }
 
+//

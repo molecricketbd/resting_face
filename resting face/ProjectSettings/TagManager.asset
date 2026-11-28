@@ -11,7 +11,7 @@ TagManager:
   - 
   - Water
   - UI
-  - 
+  - curs
   - 
   - 
   - 
@@ -43,6 +43,9 @@ TagManager:
     locked: 0
   - name: moon
     uniqueID: 3570460771
+    locked: 0
+  - name: curs
+    uniqueID: 2078231091
     locked: 0
   m_RenderingLayers:
   - Default
